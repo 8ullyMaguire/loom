@@ -1,0 +1,22 @@
+id,area,feature,status,source,updated
+LM-CAPA-01,capability,"identity = ""off""",declared,estate.toml:[site.capabilities],2026-11-26
+LM-CAPA-02,capability,"inbox = ""off""",declared,estate.toml:[site.capabilities],2026-11-26
+LM-CAPA-03,capability,"search = ""local""",declared,estate.toml:[site.capabilities],2026-11-26
+LM-CAPA-04,capability,"taste = ""off""",declared,estate.toml:[site.capabilities],2026-11-26
+LM-CAPA-05,capability,"recs = ""local""",declared,estate.toml:[site.capabilities],2026-11-26
+LM-CAPA-06,capability,"loops = ""off""",declared,estate.toml:[site.capabilities],2026-11-26
+LM-CAPA-07,capability,"media = ""off""",declared,estate.toml:[site.capabilities],2026-11-26
+LM-CAPA-08,capability,"comments = ""off""",declared,estate.toml:[site.capabilities],2026-11-26
+LM-CAPA-09,capability,"preservation = ""off""",declared,estate.toml:[site.capabilities],2026-11-26
+LM-CAPA-10,capability,federation = [],off,estate.toml:[site.capabilities],2026-11-26
+LM-CAPA-11,capability,feeds = false,off,estate.toml:[site.capabilities],2026-11-26
+LM-CAPA-12,capability,"export = ""off""",declared,estate.toml:[site.capabilities],2026-11-26
+LM-ROUT-13,route,"""/api/v1/capabilities""",declared,estate.toml:[site.routes],2026-11-26
+LM-ROUT-14,route,"""/api/v1/search""",declared,estate.toml:[site.routes],2026-11-26
+LM-MODU-15,module,crates/loom-core,observed,Cargo.toml,2026-11-26
+LM-MODU-16,module,crates/loom-store,observed,Cargo.toml,2026-11-26
+LM-MODU-17,module,crates/loom-api,observed,Cargo.toml,2026-11-26
+LM-MODU-18,module,crates/loom-cli,observed,Cargo.toml,2026-11-26
+LM-GATE-19,gate,cargo check --workspace --locked,documented,README.md / repo gate docs,2026-11-26
+LM-GATE-20,gate,bash scripts/gate.sh repo,documented,README.md / repo gate docs,2026-11-26
+LM-GATE-21,gate,bash scripts/public-hostname-check.sh -> checking https://loom.polarisocial.xyz,documented,README.md / repo gate docs,2026-11-26
