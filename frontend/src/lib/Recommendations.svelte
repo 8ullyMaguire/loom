@@ -16,7 +16,8 @@
   {#if failed}<p class="muted">Suggestions are unavailable right now.</p>{/if}
   <ul>
     {#each items as item (item.uri)}
-      <li><a href={`/b/${encodeURIComponent(item.uri)}`}>{item.name}</a> — {item.why}</li>
+      {@const feed = item.uri.match(/^at:\/\/([^/]+)\/app\.bsky\.feed\.generator\/(.+)$/)}
+      <li>{#if feed}<a href={`https://bsky.app/profile/${feed[1]}/feed/${feed[2]}`} rel="noopener">{item.name}</a>{:else}{item.name}{/if} — {item.why}</li>
     {/each}
   </ul>
 </section>

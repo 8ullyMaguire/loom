@@ -20,6 +20,12 @@
 {#if error}<p role="alert">{error}</p>{/if}
 {#if searched && items.length === 0}<p class="muted">No feeds matched.</p>{/if}
 {#each items as item (item.uri)}
+  {@const feed = item.uri.match(/^at:\/\/([^/]+)\/app\.bsky\.feed\.generator\/(.+)$/)}
   <article class="card"><h2>{item.name}</h2><p>{item.description}</p>
-    <a href={`/b/${encodeURIComponent(item.uri)}`}>Open in a bundle</a></article>
+    {#if feed}
+      <a href={`https://bsky.app/profile/${feed[1]}/feed/${feed[2]}`} rel="noopener">Open in Bluesky</a>
+    {:else}
+      <span class="muted">{item.uri}</span>
+    {/if}
+  </article>
 {/each}

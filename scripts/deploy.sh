@@ -72,6 +72,7 @@ sudo tee /etc/nginx/sites-available/loom >/dev/null <<NGINX
 server {
     listen $web_port;
     server_name loom.polarisocial.xyz;
+    absolute_redirect off;
     include /etc/nginx/snippets/estate-icons.conf;
     include /etc/nginx/snippets/estate-chrome.conf;
     location /api/ {
@@ -89,9 +90,13 @@ server {
         root $HOME/.local/share/loom/build;
         try_files /index.html =404;
     }
+    location ~ ^(/.*?)(?:index)?\.html\$ {
+        return 301 \$1;
+    }
     location / {
         root $HOME/.local/share/loom/build;
-        try_files \$uri \$uri.html \$uri/index.html /200.html;
+        try_files \$uri \$uri.html \$uri/index.html =404;
+        error_page 404 /200.html;
     }
     location = /200.html {
         root $HOME/.local/share/loom/build;
