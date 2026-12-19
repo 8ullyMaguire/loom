@@ -77,8 +77,8 @@ server {
     location /api/ {
         proxy_pass http://127.0.0.1:$app_port;
         proxy_http_version 1.1;
-        proxy_set_header Host \\\$host;
-        proxy_set_header X-Real-IP \\\$remote_addr;
+        proxy_set_header Host \$host;
+        proxy_set_header X-Real-IP \$remote_addr;
         proxy_set_header Accept-Encoding "";
     }
     location /b/ {
@@ -91,7 +91,7 @@ server {
     }
     location / {
         root $HOME/.local/share/loom/build;
-        try_files \\\$uri \\\$uri.html \\\$uri/index.html /200.html;
+        try_files \$uri \$uri.html \$uri/index.html /200.html;
     }
     location = /200.html {
         root $HOME/.local/share/loom/build;
